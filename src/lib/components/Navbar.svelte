@@ -2,11 +2,12 @@
 <script>
   import { onMount } from 'svelte';
   import { goto } from '$app/navigation';
-  import { page } from '$app/state';
+  import { page } from '$app/state'
+  import { modulosConExtras } from '#lib/config/menu.js';
 
   let usuario = $state(null);
   let modulos = $state([]);
-
+  let menu = $derived(modulosConExtras(modulos, usuario));
   onMount(() => {
     actualizarMenu();
 
